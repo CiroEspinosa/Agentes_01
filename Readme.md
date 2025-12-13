@@ -2,6 +2,7 @@
 
 Este proyecto implementa un sistema distribuido basado en **agentes RACI** que interactúan entre sí utilizando microservicios. El sistema está diseñado para la generación, procesamiento y distribución de archivos, gestionado por **FastAPI** en el backend y **Streamlit** en el frontend.
 
+
 ## Agentes RACI
 
 - **User Proxy**: El agente con el que interactúa el usuario.
