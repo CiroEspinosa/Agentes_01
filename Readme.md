@@ -1,28 +1,29 @@
-# Proyecto de Agentes Distribuidos
+# Distributed Agents Project
 
-Este proyecto implementa un sistema distribuido basado en **agentes RACI** que interactúan entre sí utilizando microservicios. El sistema está diseñado para la generación, procesamiento y distribución de archivos, gestionado por **FastAPI** en el backend y **Streamlit** en el frontend.
+This project implements a distributed system based on RACI agents that interact with each other using microservices. The system is designed for file generation, processing, and distribution, managed by FastAPI on the backend and Streamlit on the frontend.
 
 
-## Agentes RACI
+## RACI Agents
 
-- **User Proxy**: El agente con el que interactúa el usuario.
-- **Assistant**: Agente principal que coordina las solicitudes.
-- **Agentes especializados**: Realizan tareas específicas como la generación de archivos en PDF y Excel.
+- **User Proxy**: The agent the user interacts with.
+- **Assistant**: Main agent that coordinates requests.
+- **Agentes especializados**: Perform specific tasks, such as generating PDF and Excel files.
 
-## ¿Qué hace actualmente?
+## Current Functionality
 
-- Comunicación entre microservicios usando **Kafka** y **Zookeeper**.
-- Generación automática y procesamiento de archivos.
-- Interfaz de usuario en **Streamlit**.
-- Backend con **FastAPI**.
+- Microservices communication using Kafka and Zookeeper.
+- Automatic file generation and processing.
+- User interface with Streamlit.
+- Backend with FastAPI.
 
-## Tecnologías
+## Technologies
 
 - **Python**
 - **FastAPI**
 - **Streamlit**
 - **Docker**
 - **Kafka**, **Zookeeper**
+- 
 ## Installation
 
 > **Note:** The project was originally developed using **WSL2 on Windows** and **Docker Compose**. Running directly on Windows without WSL2 may work if Docker Desktop is properly configured, but WSL2 is recommended for full compatibility.
