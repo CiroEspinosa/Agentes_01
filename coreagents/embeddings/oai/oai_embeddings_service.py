@@ -9,7 +9,7 @@ from config.llm import ModelConfig
 from config.oai.language_model import model_config
 import os
 
-
+'''
 class OAIEmbeddingsService:
     def __init__(self):
         gpt_embedding_engine = os.getenv("GPT_EMBEDDING_ENGINE")
@@ -25,4 +25,4 @@ class OAIEmbeddingsService:
             input=text,
             model=self.model_config.model
         )
-        return response.data[0].embedding
+        return response.data[0].embedding'''

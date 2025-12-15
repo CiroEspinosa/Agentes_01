@@ -1,0 +1,8 @@
+identifier: swarm
+swarm_type: hybrid
+agents:
+  - user_proxy
+  - assistant
+  - reader
+  - generator
+  

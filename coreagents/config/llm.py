@@ -18,10 +18,8 @@ class ModelConfig:
     """
     model: str
     api_key: str
-    base_url: str
     max_tokens: int
     randomness: float
-    api_version: str
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "ModelConfig":
@@ -37,8 +35,6 @@ class ModelConfig:
         return cls(
             model=data.get("model", ""),
             api_key=data.get("api_key", ""),
-            base_url=data.get("base_url", ""),
             max_tokens=data.get("max_tokens", 0),
             randomness=data.get("randomness", 0.0),
-            api_version=data.get("api_version", "")
         )

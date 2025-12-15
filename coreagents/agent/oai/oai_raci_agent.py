@@ -7,14 +7,14 @@ from logging import Logger
 from typing import Optional, override
 
 from config.llm import ModelConfig
-from embeddings.milvusdb import MilvusClient
-from embeddings.pineconedb import PineconeClient
+# from embeddings.milvusdb import MilvusClient
+# from embeddings.pineconedb import PineconeClient
 from model.protocol import Conversation, Message
 from openai import (
     APIConnectionError,
     APIError,
     APIResponseValidationError,
-    AzureOpenAI,
+    OpenAI,
     InternalServerError,
     OpenAIError,
     PermissionDeniedError,
@@ -58,10 +58,10 @@ class OpenAIRaciAgent(RaciAgent):
         """
         super().__init__(name, description, http_port)
         self.model_config = model_config
-        self.client = AzureOpenAI(
+        self.client = OpenAI(
             api_key=model_config.api_key,
-            api_version=model_config.api_version,
-            azure_endpoint=model_config.base_url,
+            #api_version=model_config.api_version,
+            #azure_endpoint=model_config.base_url,
         )
         self.tools = tools
         self.rag_enabled = rag_enabled

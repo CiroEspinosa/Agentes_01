@@ -22,16 +22,15 @@ python-docx
 python-pptx
 pandas
 openpyxl
-xhtml2pdf
 odfpy
 EbookLib
 beautifulsoup4
 pdfplumber
-WeasyPrint
+#WeasyPrint
 pdfminer.six
 pdfkit
 pdf2docx
-xhtml2pdf
+#xhtml2pdf
 
 # testing
 pytest>=8.3.2

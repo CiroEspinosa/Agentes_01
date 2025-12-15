@@ -29,7 +29,7 @@ GET http://localhost:7000/swarms
 
 ### Get a swarm by identifier
 
-GET http://localhost:7000/swarms/file_swarm
+GET http://localhost:7000/swarms/swarm
 
 
 ### Agent health check
@@ -55,7 +55,7 @@ POST http://localhost:10006/conversation
 content-type: application/json
 
 {
-    "swarm": "file_swarm",
+    "swarm": "swarm",
     "user": "username",
     "request": "Hola"
 }
@@ -105,7 +105,7 @@ POST http://localhost:10006/conversation
 content-type: application/json
 
 {
-    "swarm": "file_swarm",
+    "swarm": "swarm",
     "user": "username",
     "request": "lista"
 }

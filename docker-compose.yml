@@ -112,95 +112,75 @@ services:
   #
   ########################################################################
 
-  file_user_proxy:
+  user_proxy:
     build:
       context: .
       dockerfile: agent.Dockerfile
-    image: file_user_proxy:3.0.3
+    image: user_proxy:3.0.3
     ports:
       - "10006:10006"
-    command: [ "file_user_proxy", "10006" ]
+    command: [ "user_proxy", "10006" ]
     depends_on:
       - redis
       - kafka
       - registry-agent
       - registry-tool
     environment:
-      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY}
-      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION}
-      AZURE_OPENAI_BASE_URL: ${AZURE_OPENAI_BASE_URL}
-      GPT_EMBEDDING_ENGINE: ${GPT_EMBEDDING_ENGINE}
-      PINECONE_API_KEY: ${PINECONE_API_KEY}
-      PINECONE_REGION: ${PINECONE_REGION}
-      PINECONE_INDEX_NAME: ${PINECONE_INDEX_NAME}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENI_MODEL: ${OPENAI_MODEL}
 
-  file_reader:
+  reader:
     build:
       context: .
       dockerfile: agent.Dockerfile
-    image: file_reader:3.0.3
+    image: reader:3.0.3
     ports:
       - "10007:10007"
-    command: [ "file_reader", "10007" ]
+    command: [ "reader", "10007" ]
     depends_on:
       - redis
       - kafka
       - registry-agent
       - registry-tool
     environment:
-      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY}
-      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION}
-      AZURE_OPENAI_BASE_URL: ${AZURE_OPENAI_BASE_URL}
-      GPT_EMBEDDING_ENGINE: ${GPT_EMBEDDING_ENGINE}
-      PINECONE_API_KEY: ${PINECONE_API_KEY}
-      PINECONE_REGION: ${PINECONE_REGION}
-      PINECONE_INDEX_NAME: ${PINECONE_INDEX_NAME}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENI_MODEL: ${OPENAI_MODEL}
     volumes:
       - shared_files:/app/shared_files 
  
-  file_assistant:
+  assistant:
     build:
       context: .
       dockerfile: agent.Dockerfile
-    image: file_assistant:3.0.3
+    image: assistant:3.0.3
     ports:
       - "10008:10008"
-    command: [ "file_assistant", "10008" ]
+    command: [ "assistant", "10008" ]
     depends_on:
       - redis
       - kafka
       - registry-agent
       - registry-tool
     environment:
-      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY}
-      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION}
-      AZURE_OPENAI_BASE_URL: ${AZURE_OPENAI_BASE_URL}
-      GPT_EMBEDDING_ENGINE: ${GPT_EMBEDDING_ENGINE}
-      PINECONE_API_KEY: ${PINECONE_API_KEY}
-      PINECONE_REGION: ${PINECONE_REGION}
-      PINECONE_INDEX_NAME: ${PINECONE_INDEX_NAME}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENI_MODEL: ${OPENAI_MODEL}
 
-  file_generator:
+  generator:
     build:
       context: .
       dockerfile: agent.Dockerfile
-    image: file_generator:3.0.3
+    image: generator:3.0.3
     ports:
       - "10009:10009"
-    command: [ "file_generator", "10009" ]
+    command: [ "generator", "10009" ]
     depends_on:
       - redis
       - kafka
       - registry-agent
       - registry-tool
     environment:
-      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY}
-      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION}
-      AZURE_OPENAI_BASE_URL: ${AZURE_OPENAI_BASE_URL}
-      GPT_EMBEDDING_ENGINE: ${GPT_EMBEDDING_ENGINE}
-      PINECONE_API_KEY: ${PINECONE_API_KEY}
-      PINECONE_REGION: ${PINECONE_REGION}
-      PINECONE_INDEX_NAME: ${PINECONE_INDEX_NAME}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENI_MODEL: ${OPENAI_MODEL}
 
   ########################################################################
   #
@@ -208,26 +188,21 @@ services:
   #
   ########################################################################
   
-  file_swarm:
+  swarm:
     build:
       context: .
       dockerfile: swarm.Dockerfile
-    image: file_swarm:3.0.3
+    image: swarm:3.0.3
     ports:
       - "10102:10102"
-    command: [ "file_swarm", "10102" ]
+    command: [ "swarm", "10102" ]
     depends_on:
       - redis
       - kafka
       - registry-agent
     environment:
-      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY}
-      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION}
-      AZURE_OPENAI_BASE_URL: ${AZURE_OPENAI_BASE_URL}
-      GPT_EMBEDDING_ENGINE: ${GPT_EMBEDDING_ENGINE}
-      PINECONE_API_KEY: ${PINECONE_API_KEY}
-      PINECONE_REGION: ${PINECONE_REGION}
-      PINECONE_INDEX_NAME: ${PINECONE_INDEX_NAME}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENI_MODEL: ${OPENAI_MODEL}
 
  ########################################################################
   #
@@ -243,7 +218,7 @@ services:
     ports:
       - "8501:8501"
     depends_on:
-      - file_user_proxy
+      - user_proxy
     environment:
       - API_BASE_URL=http://clothes_user_proxy:10002
 
